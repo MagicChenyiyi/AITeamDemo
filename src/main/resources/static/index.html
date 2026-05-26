@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>English2CN Demo</title>
+  </head>
+  <body>
+    <h1>English → Chinese Translator (Demo)</h1>
+    <form id="translateForm">
+      <textarea id="input" rows="6" cols="60" placeholder="Enter English text..."></textarea><br/>
+      <button type="submit">Translate</button>
+    </form>
+    <h2>Result</h2>
+    <pre id="result"></pre>
+
+    <script>
+      document.getElementById('translateForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const text = document.getElementById('input').value;
+        const res = await fetch('/translate', {method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({text})});
+        const json = await res.json();
+        document.getElementById('result').textContent = json.translation;
+      });
+    </script>
+  </body>
+</html>

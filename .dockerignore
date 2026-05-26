@@ -1,0 +1,7 @@
+target/
+*.log
+*.tmp
+*.jar
+.mvn/
+/.git
+**/node_modules
